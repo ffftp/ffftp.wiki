@@ -33,7 +33,9 @@ Updateを適用し最新版を使用してください。大事なことなの�
 ### vcpkgについて
 [vcpkg](https://github.com/microsoft/vcpkg)のドキュメントに従い導入してください。
 
-boost.regexを利用するためにvcpkgを利用しますが、vcpkg側にバグがあり、それを回避するために特殊なビルド方法となっています。次章のビルド方法ではffftpと併せてboost.regexもビルドする手順も紹介しています。
+vcpkgではboostのビルド方法に誤りがありました。[#9820](https://github.com/microsoft/vcpkg/pull/9820)がマージされた2020/2/7以降のソースコードが必要です。
+
+boost.regexを利用するためにvcpkgを利用しますが、ffftp用にコンパイルオプションを指定する必要があります。次章のビルド方法ではffftpと併せてboost.regexもビルドする手順も紹介しています。
 
 ## ビルド方法
 ffftpのリポジトリが`C:\Path\to\ffftp`、vcpkgのリポジトリが`C:\Path\to\vcpkg`と仮定します。適宜読み替えてください。
