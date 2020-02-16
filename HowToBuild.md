@@ -42,7 +42,6 @@ ffftpのリポジトリが`C:\Path\to\ffftp`、vcpkgのリポジトリが`C:\Pat
 **Developper PowerShell for VS 2019** 上で次のコマンドを実行します。
 ```
 PS C:> cd C:\Path\to\ffftp
-PS C:\Path\to\ffftp> git -C C:\Path\to\vcpkg\ apply -C0 --whitespace=fix (gi vcpkg\*.patch)
 PS C:\Path\to\ffftp> C:\Path\to\vcpkg\vcpkg.exe integrate install
 PS C:\Path\to\ffftp> C:\Path\to\vcpkg\vcpkg.exe --overlay-triplets=vcpkg/triplets install boost-regex:x86-windows-ffftp
 PS C:\Path\to\ffftp> MSBuild ffftp.sln /p:Configuration=Release /p:Platform=Win32
