@@ -15,7 +15,8 @@
   - Language packs
     - English
 - Boost.Regex
-- Wix Toolset Visual Studio 2019 Extension
+- Wix Toolset
+  - Wix Toolset Visual Studio 2019 Extension
 
 ### Windowsについて
 インストーラープロジェクトのビルドには[.NET Framework 3.5が必要](https://github.com/wixtoolset/issues/issues/5523)です。標準でインストールされていないので注意してください。ただし、.NET Framework 3.5が未インストールであってもビルドに支障ない場合もあるようです。
@@ -29,10 +30,13 @@ Updateを適用し最新版を使用してください。大事なことなの�
 
 なお、xpブランチのビルドにはv14.26をインストールしておく必要があります。プロジェクトファイルはv14.26を明示的に指定してビルドするようになりました。
 
-### Boost.Regex
+### Boost.Regexについて
 正規表現エンジンとしてBoost.Regexを使用しています。これは標準ライブラリ`<regex>`にパフォーマンス上の問題があるためです。
 
 git submoduleによりソースツリーは統合されています。`git clone --recursive`でクローンすることで、ビルド準備は完了します。
+
+### Wix Toolsetについて
+インストーラーのビルドには[Wix Tootlset](https://wixtoolset.org/)を使用しています。依存関係の都合から、**WiX Toolset build tools**はリポジトリ内の`WiX`ディレクトリに配置してあります。そのため、ビルドには特別な手順は必要ありません。
 
 ## ビルド方法
 ffftpのリポジトリが`C:\Path\to\ffftp`と仮定します。適宜読み替えてください。**Developper PowerShell for VS 2019** 上で次のコマンドを実行します。
