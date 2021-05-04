@@ -15,29 +15,24 @@
   - Language packs
     - English
 - Boost.Regex
-  - vcpkg (xp only)
 - Wix Toolset Visual Studio 2019 Extension
 
 ### Windowsについて
-x64版ffftpをビルドするためにはx64版Windowsが必要です。boostが原因です。
-
 インストーラープロジェクトのビルドには[.NET Framework 3.5が必要](https://github.com/wixtoolset/issues/issues/5523)です。標準でインストールされていないので注意してください。ただし、.NET Framework 3.5が未インストールであってもビルドに支障ない場合もあるようです。
 
 ### Visual Studio 2019について
-v14.28以降が必要です。Updateを適用し最新版を使用してください。
+C++20の機能を使用するため、v14.28以降が必要です。Updateを適用し最新版を使用してください。
 
 MSVC v142 - VS 2019 C++ x64/x86 build toolsとWindows 10 SDKは順次バージョンが上がるため、記載のものでなく最新のものを選択してください。
 
 Updateを適用し最新版を使用してください。大事なことなので二回言いました。
 
-なお、xpブランチは最新版でもビルドは可能ですが、xpで動作させるためには最新版を削除し、v14.26を選択する必要があります。
+なお、xpブランチのビルドにはv14.26をインストールしておく必要があります。プロジェクトファイルはv14.26を明示的に指定してビルドするようになりました。
 
 ### Boost.Regex
 正規表現エンジンとしてBoost.Regexを使用しています。これは標準ライブラリ`<regex>`にパフォーマンス上の問題があるためです。
 
-masterブランチでは、git submoduleにより統合されているため、特別な手順は不要です。
-
-xpブランチでは、Boost.Regexの組み込みにvcpkgを使用します。[vcpkg](https://github.com/microsoft/vcpkg)のドキュメントに従い導入してください。boost.regexを利用するためにffftp用にコンパイルオプションを指定する必要があります。次章ビルド方法に従ってください。
+git submoduleによりソースツリーは統合されています。`git clone --recursive`でクローンすることで、ビルド準備は完了します。
 
 ## ビルド方法
 ffftpのリポジトリが`C:\Path\to\ffftp`、vcpkgのリポジトリが`C:\Path\to\vcpkg`と仮定します。適宜読み替えてください。
@@ -45,14 +40,6 @@ ffftpのリポジトリが`C:\Path\to\ffftp`、vcpkgのリポジトリが`C:\Pat
 ```
 PS C:> git clone --recursive https://github.com/ffftp/ffftp.git C:/Path/to/ffftp
 PS C:> cd C:\Path\to\ffftp
-```
-xpブランチではvcpkgでboost-regexのインストールを行います。
-```
-PS C:\Path\to\ffftp> C:\Path\to\vcpkg\vcpkg.exe integrate install
-PS C:\Path\to\ffftp> C:\Path\to\vcpkg\vcpkg.exe --overlay-triplets=vcpkg/triplets install boost-regex:x86-windows-ffftp boost-regex:x64-windows-ffftp
-```
-ffftpをビルドします。
-```
 PS C:\Path\to\ffftp> MSBuild ffftp.sln /p:Configuration=Release /p:Platform=Win32
 PS C:\Path\to\ffftp> MSBuild ffftp.sln /p:Configuration=Release /p:Platform=x64
 ```
