@@ -35,8 +35,7 @@ Updateを適用し最新版を使用してください。大事なことなの�
 git submoduleによりソースツリーは統合されています。`git clone --recursive`でクローンすることで、ビルド準備は完了します。
 
 ## ビルド方法
-ffftpのリポジトリが`C:\Path\to\ffftp`、vcpkgのリポジトリが`C:\Path\to\vcpkg`と仮定します。適宜読み替えてください。
-**Developper PowerShell for VS 2019** 上で次のコマンドを実行します。
+ffftpのリポジトリが`C:\Path\to\ffftp`と仮定します。適宜読み替えてください。**Developper PowerShell for VS 2019** 上で次のコマンドを実行します。
 ```
 PS C:> git clone --recursive https://github.com/ffftp/ffftp.git C:/Path/to/ffftp
 PS C:> cd C:\Path\to\ffftp
