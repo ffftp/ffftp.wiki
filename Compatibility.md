@@ -15,12 +15,12 @@
 </details>
 
 
-### [vsFTPd](http://vsftpd.beasts.org/)
+### [vsftpd](http://vsftpd.beasts.org/)
 OpenSSL 1.1.0未満を使用している場合は問題が発生します。次のどちらかの対応が必要です。
-- vsFTPdが使用するOpenSSLを1.1.0以降に更新する
-- vsFTPdに対し`require_ssl_reuse=NO`の設定を行う
+- vsftpdが使用するOpenSSLを1.1.0以降に更新する
+- vsftpdに対し`require_ssl_reuse=NO`の設定を行う
 
-### [ProFTPd](http://www.proftpd.org/)
+### [ProFTPD](http://www.proftpd.org/)
 ProFTPDは1.3.3rc1以降、TLSセッションの引き継ぎを要求するようになっています。次のどちらかの対応が必要です。
 - ProFTPDが使用するOpenSSLを1.1.0以降に更新する
 - ProFTPDに対し`TLSOptions NoSessionReuseRequired`の設定を行う
