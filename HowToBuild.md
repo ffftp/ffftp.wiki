@@ -50,4 +50,4 @@ Visual Studioで`ffftp.sln`を開いてください。
 
 インストーラープロジェクトを参照するためには拡張機能の[Wix Toolset Visual Studio 2019 Extension](https://marketplace.visualstudio.com/items?itemName=WixToolset.WixToolsetVisualStudio2019Extension)をインストールする必要があります。
 
-`char*`の文字コードはWindows標準のANSI（日本語ではShift-JIS）ではなくUTF-8となっています。現在、`char8_t`は使われておらず、UTF-8文字列は順次`std::wstring`に移行中です。
+文字列はほぼ`std::wstring`へ移行しました。`char*`の文字コードはサーバやファイルなど入力次第であり、Windows標準のANSI（日本語ではShift-JIS）やUTF-8などの場合があります。注意して操作してください。
