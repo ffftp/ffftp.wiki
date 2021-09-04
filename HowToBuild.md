@@ -15,6 +15,7 @@
   - Language packs
     - English
 - Boost.Regex
+- HTML Help Workshop
 - Wix Toolset
   - Wix Toolset Visual Studio 2019 Extension
 
@@ -30,6 +31,9 @@ C++20の機能を使用するため、v14.28以降が必要です。Updateを適
 正規表現エンジンとして[Boost.Regex](https://github.com/boostorg/regex)を使用しています。これは標準ライブラリ`<regex>`に[パフォーマンス上の問題がある](https://github.com/microsoft/STL/issues/405)ためです。
 
 git submoduleによりソースツリーは統合されています。`git clone --recursive`でクローンすることで、ビルド準備は完了します。
+
+### HTML Help Workshopについて
+ヘルプ（.chm）のビルドに[HTML Help Workshop](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/microsoft-html-help-downloads)を使用しています。しかし、現在、MicrosoftではHTML Help Workshopの配布を停止しています。
 
 ### Wix Toolsetについて
 インストーラーのビルドには[Wix Tootlset](https://wixtoolset.org/)を使用しています。依存関係の都合から、**WiX Toolset build tools**はリポジトリ内の`WiX`ディレクトリに配置してあります。そのため、ビルドには特別な手順は必要ありません。
