@@ -2,6 +2,17 @@
 
 ## By github.com
 
+### Ver 5.5
+
+- Fix too slow to show file list. #327
+- Fix wrong new line code. #329
+- An improve kanji code convert. #331
+- Fix issue of auto mirroring from command line. #337
+- Fix issue of sound settings not playing. #328
+- Use Visual Studio 2022. #342
+- Update projects' build configuration. #341
+- Refactorings #333, #334, #335, #336, #340
+
 ### Ver 5.4
 
 - Improve socket operation and download speed. #314, #319
