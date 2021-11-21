@@ -2,6 +2,10 @@
 
 ## By github.com
 
+### Ver 5.5.1
+
+- Fix uploaded text is broken. #344
+
 ### Ver 5.5
 
 - Fix too slow to show file list. #327
