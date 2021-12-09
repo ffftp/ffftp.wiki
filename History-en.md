@@ -2,6 +2,13 @@
 
 ## By github.com
 
+### Ver 5.6
+
+- Fix problem of disconnect soon. #352, #354
+- Use standard tooltip instead of original implemantation. #350
+- Support Unicode 14.0. #349
+- Refactored codes. #347, #348, #351
+
 ### Ver 5.5.1
 
 - Fix uploaded text is broken. #344
