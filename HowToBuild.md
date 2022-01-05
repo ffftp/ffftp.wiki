@@ -3,32 +3,48 @@
 ## 環境
 - Windows 8.1以降
   - .NET Framework 3.5
-- Visual Studio 2019
+- Visual Studio 2022 (except xp)
   - Workloads
     - Desktop development with C++
-      - MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.28+) (except xp)
-      - MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.26) (xp only)
-      - Windows 10 SDK (10.0.19041.0)
+      - MSVC v143 - VS 2022 C++ x64/x86 build tools (latest)
+      - Windows 11 SDK (10.0.22000.0)
+  - Individual components
+    - Git for Windows
+    - MSBuild
+  - Language packs
+    - English
+- Visual Studio 2019 (xp only)
+  - Workloads
+    - Desktop development with C++
+      - MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.26)
+      - Windows 11 SDK (10.0.22000.0)
   - Individual components
     - Git for Windows
     - MSBuild
   - Language packs
     - English
 - Boost.Regex
+- GSL: Guidelines Support Library (except xp)
 - HTML Help Workshop
 - Wix Toolset
-  - Wix Toolset Visual Studio 2019 Extension
+  - Wix Toolset Visual Studio 2022 Extension (except xp)
+  - Wix Toolset Visual Studio 2019 Extension (xp only)
 
 ### Windowsについて
 インストーラープロジェクトのビルドには[.NET Framework 3.5が必要](https://github.com/wixtoolset/issues/issues/5523)です。標準でインストールされていないので注意してください。ただし、.NET Framework 3.5が未インストールであってもビルドに支障ない場合もあるようです。
 
-### Visual Studio 2019について
-C++20の機能を使用するため、v14.28以降が必要です。Updateを適用し最新版を使用してください。**MSVC v142 - VS 2019 C++ x64/x86 build tools**と**Windows 10 SDK**は順次バージョンが上がるため、記載のものでなく最新のものを選択してください。Updateを適用し最新版を使用してください。大事なことなので二回言いました。
+### Visual Studioについて
+C++20 / C++23の機能を使用するため、Visual Studio 2022最新版が必要です。Updateを適用し最新版を使用してください。**MSVC v143 - VS 2022 C++ x64/x86 build tools**と**Windows 11 SDK**は順次バージョンが上がるため、記載のものでなく最新のものを選択してください。Updateを適用し最新版を使用してください。大事なことなので二回言いました。
 
-なお、v14.27以降を使用するとWindows XP上で実行できなくなりました。そのため、xpブランチでは明示的にv14.26を指定してビルドするようになりました。xpブランチのビルドにはv14.26をインストールしておく必要があります。
+なお、xpブランチはVisual Studio 2022でビルドすることはできません。xpブランチのビルドにはVisual Studio 2019の **MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.26)** をインストールしておく必要があります。
 
 ### Boost.Regexについて
 正規表現エンジンとして[Boost.Regex](https://github.com/boostorg/regex)を使用しています。これは標準ライブラリ`<regex>`に[パフォーマンス上の問題がある](https://github.com/microsoft/STL/issues/405)ためです。
+
+git submoduleによりソースツリーは統合されています。`git clone --recursive`でクローンすることで、ビルド準備は完了します。
+
+### GSL: Guidelines Support Libraryについて
+C++ Core Guidelinesに従うための支援ライブラリとして[GSL: Guidelines Support Library](https://github.com/microsoft/GSL)を使用しています。
 
 git submoduleによりソースツリーは統合されています。`git clone --recursive`でクローンすることで、ビルド準備は完了します。
 
@@ -52,6 +68,6 @@ PS C:\Path\to\ffftp> MSBuild ffftp.sln /p:Configuration=Release /p:Platform=x64
 ## 開発
 Visual Studioで`ffftp.sln`を開いてください。
 
-インストーラープロジェクトを参照するためには拡張機能の[Wix Toolset Visual Studio 2019 Extension](https://marketplace.visualstudio.com/items?itemName=WixToolset.WixToolsetVisualStudio2019Extension)をインストールする必要があります。
+インストーラープロジェクトを参照するためには拡張機能の[Wix Toolset Visual Studio 2022 Extension](https://marketplace.visualstudio.com/items?itemName=WixToolset.WixToolsetVisualStudio2022Extension)をインストールする必要があります。
 
-文字列はほぼ`std::wstring`へ移行しました。`char*`の文字コードはサーバやファイルなど入力次第であり、Windows標準のANSI（日本語ではShift-JIS）やUTF-8などの場合があります。注意して操作してください。
+文字列は`std::wstring`へ移行完了しました。`char*`の文字コードはサーバやファイルなど入力次第であり、Windows標準のANSI（日本語ではShift-JIS）やUTF-8などの場合があります。注意して操作してください。
