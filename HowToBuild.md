@@ -36,7 +36,7 @@
 ### Visual Studioについて
 C++20 / C++23の機能を使用するため、Visual Studio 2022最新版が必要です。Updateを適用し最新版を使用してください。**MSVC v143 - VS 2022 C++ x64/x86 build tools**と**Windows 11 SDK**は順次バージョンが上がるため、記載のものでなく最新のものを選択してください。Updateを適用し最新版を使用してください。大事なことなので二回言いました。
 
-なお、xpブランチのビルドにはVisual Studio 2019の **MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.26)** および **Windows 10 SDK(10.0.19041.0)** が必要です。理由はVisual Studio 2019のMSVC v142 - VS 2019 C++ x64/x86 build tools (v14.26) v14.27以降ではWindows XPで動作しないバイナリが生成されるためです。同様にWindows 10 SDK(10.0.20348.0)以降でもWindows XPで動作しないバイナリが生成されるためです。
+なお、xpブランチのビルドにはVisual Studio 2019の **MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.26)** および **Windows 10 SDK(10.0.19041.0)** が必要です。理由はVisual Studio 2019のMSVC v142 - VS 2019 C++ x64/x86 build tools (v14.27)以降ではWindows XPで動作しないバイナリが生成されるためです。同様にWindows 10 SDK(10.0.20348.0)以降でもWindows XPで動作しないバイナリが生成されるためです。
 
 ### Boost.Regexについて
 正規表現エンジンとして[Boost.Regex](https://github.com/boostorg/regex)を使用しています。これは標準ライブラリ`<regex>`に[パフォーマンス上の問題がある](https://github.com/microsoft/STL/issues/405)ためです。
