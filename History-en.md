@@ -2,6 +2,14 @@
 
 ## By github.com
 
+### Ver 5.7
+
+- Remove High DPI code, and use GDI Scaling. #371, #375
+- Fix for mirroring upload. #361
+- Update external libraries. #373
+- Improve code analysis. #370, #374
+- refactoring codes. #110, #357, #359, #360, #372
+
 ### Ver 5.6
 
 - Fix problem of disconnect soon. #352, #354
